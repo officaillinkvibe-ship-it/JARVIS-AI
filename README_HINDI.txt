@@ -1,23 +1,32 @@
-JARVIS Android Starter (पहला शुरुआती संस्करण)
+JARVIS AI — अपडेटेड Android सोर्स प्रोजेक्ट
 
-इस ZIP में Android ऐप का source code है, तैयार APK नहीं।
+इस ZIP में Android Studio / GitHub Actions के लिए source code है; तैयार APK नहीं।
 
-पहले संस्करण में:
-- हिंदी आवाज पहचानना (फोन की Speech Recognition सुविधा के जरिए)
-- बोलकर YouTube और Chrome खोलना
-- कैमरा और Settings खोलना
-- Google पर खोज करना
-- हिंदी में समय/जवाब बोलना
+इस संस्करण में:
+- नया dark/light professional dashboard और assistant orb
+- हिंदी और English voice recognition
+- टेक्स्ट कमांड
+- YouTube, Chrome, WhatsApp, Instagram, Camera और Settings खोलना
+- Google Search
+- समय बताना
+- Alarm ऐप में समय भरना
+- कॉल के लिए फोन dialer खोलना (कॉल उपयोगकर्ता खुद confirm करेगा)
+- SMS ऐप खोलना (संदेश उपयोगकर्ता खुद जाँचकर भेजेगा)
+- Settings में भाषा और theme बदलना
 
-अभी इसमें AI API, WhatsApp संदेश भेजना, कॉल करना और Accessibility आधारित स्क्रीन नियंत्रण शामिल नहीं है।
-इन सुविधाओं को अलग-अलग सुरक्षित अनुमति और परीक्षण के साथ अगले चरणों में जोड़ना होगा।
+सुरक्षा और सीमाएँ:
+- Microphone केवल माइक बटन दबाने पर उपयोग होता है।
+- यह संस्करण ऐप बंद होने पर लगातार wake-word सुनने का दावा नहीं करता। Android में background microphone के लिए अलग foreground service, persistent notification, Android-version-specific restrictions और उपयोगकर्ता की स्पष्ट अनुमति आवश्यक है।
+- कॉल और SMS अपने-आप नहीं भेजे जाते; Android dialer / messaging app में उपयोगकर्ता की पुष्टि जरूरी है।
+- सभी installed apps को नाम से खोलने की universal सुविधा अभी नहीं है; फिलहाल लोकप्रिय ऐप और मुख्य system actions शामिल हैं।
+- फोन में उपलब्ध speech recognition और Hindi TTS पर भाषा का व्यवहार निर्भर कर सकता है।
 
 APK बनाने के लिए:
-1. GitHub पर नया repository बनाएं और इस ZIP की फाइलें upload करें।
-2. Android build workflow जोड़ने के बाद GitHub Actions से APK build किया जा सकता है।
-3. APK को फोन में install करने से पहले Android की सुरक्षा चेतावनी और permissions ध्यान से पढ़ें।
+1. इस ZIP को extract करें।
+2. GitHub repository में JARVIS-AI फ़ोल्डर के अंदर की सभी फाइलें upload करें।
+3. GitHub Actions में Build JARVIS APK workflow चलाएँ।
+4. Actions run के Artifacts से JARVIS-debug-APK डाउनलोड करें।
+5. APK फोन में install करें और microphone permission दें।
 
-महत्वपूर्ण:
-- Microphone permission केवल आवाज पहचानने के लिए है।
-- ऐप खुद से लगातार नहीं सुनता; माइक बटन दबाने पर सुनता है।
-- संवेदनशील काम (कॉल, संदेश, भुगतान) बिना आपकी पुष्टि के नहीं करने चाहिए।
+Package: com.jarvis.assistant
+Version: 1.0 (versionCode 1)
